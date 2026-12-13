@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CALOFIT — المنيو الرقمي</title>
+<meta name="claude:search" content="Prototype showcase for a healthy restaurant's digital menu. A live, tappable menu app runs inside a phone frame beside a guided demo, the benefits for the restaurant, the order flow from QR scan to WhatsApp, a sample incoming order and proposed next phases. Orange brand colours, Arabic, a product pitch page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--or:#F15A24;--mg:#D2145A;--pe:light-dark(#FCE6DA,#35261f);--bg:light-dark(#FFFAF6,#17110e);--card:light-dark(#fff,#221813);--ink:light-dark(#2b1a12,#fbeee6);--mut:light-dark(#86675a,#c4a797);--ln:light-dark(#f2d5c6,#433128)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Tajawal,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+h2{font:800 clamp(28px,4.4vw,42px)/1.15 Tajawal,sans-serif;margin:0 0 10px}
+.lead{color:var(--mut);margin:0 0 28px;max-width:60ch}
+.num{font-family:Nunito,sans-serif}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--or);color:#fff;position:relative;padding:22px 0 0;background-image:radial-gradient(circle at 12% -10%,rgba(255,255,255,.1) 0 340px,transparent 341px)}
+.nav{display:flex;justify-content:space-between;align-items:center;position:relative}
+.logo{font:900 28px/1 Nunito,sans-serif;direction:ltr}.logo b{font-size:1.3em}
+.pill{background:rgba(255,255,255,.18);border-radius:99px;padding:6px 14px;font-weight:700;font-size:14px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end;position:relative;padding-top:24px}
+.hgrid h1{font:800 clamp(34px,5.4vw,56px)/1.1 Tajawal,sans-serif;margin:0 0 14px}
+.hgrid p{font-size:19px;margin:0 0 22px;max-width:46ch;opacity:.95}
+.steps{display:grid;gap:10px;margin-bottom:40px;max-width:520px}
+.step{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:18px;padding:12px 16px;text-align:start;min-height:60px;transition:background .2s}
+.step:hover,.step[aria-pressed=true]{background:#fff;color:var(--ink)}
+.step i{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--or);display:grid;place-items:center;font:900 16px Nunito;font-style:normal}
+.step[aria-pressed=true] i{background:var(--or);color:#fff}
+.step b{display:block;font-size:16px}.step small{display:block;font-size:14px;opacity:.85}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin:-24px 0 40px}
+.acts a,.acts button{border:0;border-radius:14px;min-height:46px;padding:0 18px;display:inline-flex;align-items:center;font-weight:800;font-size:15px;text-decoration:none}
+.acts a{background:var(--ink);color:#fff}.acts button{background:rgba(255,255,255,.18);color:#fff}
+.phone{width:min(380px,92vw);height:760px;max-height:calc(100vh - 40px);min-height:620px;z-index:3;background:#1b1210;border-radius:54px;padding:12px;box-shadow:0 40px 80px rgba(70,20,0,.45),inset 0 0 0 2px #3a2a24;position:relative;margin-bottom:-120px}
+.scr{height:100%;border-radius:42px;overflow:hidden;background:var(--or);display:flex;flex-direction:column}
+.sbar{flex:none;height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;color:#fff;font:800 14px Nunito,sans-serif;direction:ltr;position:relative}
+.sbar::after{content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);width:100px;height:26px;background:#1b1210;border-radius:20px}
+.phone iframe{flex:1;width:100%;border:0;background:#FFFAF6;display:block}
+.hint{position:absolute;bottom:-40px;left:0;right:0;text-align:center;font-size:13px;color:var(--mut)}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr}.phone{margin:0 auto -90px}.steps{max-width:none}}
+</style>
+<section class="hero">
+  <div class="wrap nav"><div class="logo"><b>C</b>ALOFIT</div><span class="pill">نموذج أولي · Prototype</span></div>
+  <div class="wrap hgrid">
+    <div>
+      <h1>منيو رقمي يطلب منه العميل بنفسه</h1>
+      <p>منيو CALOFIT كامل بالصور والأسعار والقيم الغذائية، بثلاث لغات، والطلب يوصلكم جاهز على واتساب. جرّبه الآن في الجوال.</p>
+      <div class="steps" id="steps">
+        <button class="step" data-go="menu"><i>1</i><span><b>تصفّح المنيو</b><small>ابحث، رتّب حسب البروتين أو السعرات، واختر التصنيف</small></span></button>
+        <button class="step" data-go="menu"><i>2</i><span><b>اضغط على طبق بروتين</b><small>اختر الأرز المشمول وأضف كارب — الماكروز تتحدّث مباشرة</small></span></button>
+        <button class="step" data-go="menu"><i>3</i><span><b>افتح "عرض طلبك"</b><small>الإجمالي والقيم الغذائية، ثم الإرسال عبر واتساب</small></span></button>
+        <button class="step" data-go="plans"><i>4</i><span><b>الاشتراكات الشهرية</b><small>الباقة والمدة وعدد الوجبات والإضافات — السعر فوراً</small></span></button>
+      </div>
+      <div class="acts"><a href="app/index.html" target="_blank" rel="noopener">فتح بملء الشاشة</a><button id="reset">إعادة التجربة من البداية</button></div>
+    </div>
+    <div class="phone"><div class="scr"><div class="sbar"><span>9:41</span><span>●●● ▮</span></div><iframe id="app" src="app/index.html" title="CALOFIT menu prototype"></iframe></div><div class="hint">الجوال تفاعلي — جرّب الضغط داخله</div></div>
+  </div>
+</section>
+
+<style>
+.why{padding:170px 0 70px}
+.wg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:820px){.wg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.wg{grid-template-columns:1fr}}
+.wc{background:var(--card);border:1.5px solid var(--ln);border-radius:24px;padding:22px}
+.wc svg{width:44px;height:44px;padding:9px;border-radius:14px;background:var(--pe);color:var(--or)}
+.wc h3{margin:12px 0 4px;font-size:19px;font-weight:800}
+.wc p{margin:0;color:var(--mut);font-size:15.5px}
+.wc.hl{background:var(--or);border-color:var(--or);color:#fff}.wc.hl p{color:rgba(255,255,255,.9)}.wc.hl svg{background:rgba(255,255,255,.2);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.st{background:var(--pe);border-radius:20px;padding:18px;text-align:center}
+.st b{display:block;font:900 40px/1 Nunito;color:var(--or)}
+.st span{font-weight:700;font-size:15px}
+</style>
+<section class="why wrap">
+  <h2>وش يستفيد المطعم؟</h2>
+  <p class="lead">المنيو مبني على بيانات المنيو والاشتراكات الحالية نفسها، بنفس ألوان وهوية CALOFIT.</p>
+  <div class="wg" id="why"></div>
+  <div class="stats">
+    <div class="st"><b>48</b><span>طبق بالصور والماكروز</span></div>
+    <div class="st"><b>3</b><span>لغات: عربي · English · اردو</span></div>
+    <div class="st"><b>6</b><span>باقات اشتراك محسوبة تلقائياً</span></div>
+    <div class="st"><b>0</b><span>تطبيق يحتاج تحميل</span></div>
+  </div>
+</section>
+
+<style>
+.flow{background:var(--pe);padding:70px 0}
+.fl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:f}
+@media(max-width:820px){.fl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fs{background:var(--card);border-radius:24px;padding:20px;position:relative}
+.fs::before{counter-increment:f;content:counter(f);font:900 54px/1 Nunito;color:var(--or);opacity:.9;display:block;margin-bottom:6px}
+.fs h3{margin:0 0 4px;font-size:18px}.fs p{margin:0;color:var(--mut);font-size:15px}
+.wa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center;margin-top:46px}
+@media(max-width:820px){.wa{grid-template-columns:1fr}}
+.chat{background:#e9dfd5;background:light-dark(#efe6dc,#1f2a26);border-radius:28px;padding:22px;max-width:440px}
+.bub{background:light-dark(#dcf8c6,#065a46);color:light-dark(#1b2a1f,#e8fff3);border-radius:16px 16px 4px 16px;padding:12px 14px;font-size:14.5px;line-height:1.7;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.bub b{font-weight:800}
+.bub .tm{display:block;text-align:end;font-size:11px;opacity:.6;margin-top:4px}
+.wa h3{font-size:24px;margin:0 0 8px;font-weight:800}
+.wa ul{padding:0;margin:0;list-style:none}
+.wa li{padding:8px 0 8px;border-bottom:1px dashed var(--ln);display:flex;gap:10px}
+.wa li::before{content:"✓";color:var(--or);font-weight:900}
+</style>
+<section class="flow">
+  <div class="wrap">
+    <h2>من مسح الكود إلى الطلب</h2>
+    <p class="lead">بدون تطبيق وبدون تسجيل — رابط واحد أو كود QR على الطاولة، الأكياس، أو حسابات السوشال.</p>
+    <div class="fl">
+      <div class="fs"><h3>يمسح الكود</h3><p>من الطاولة أو الإعلان أو الانستقرام — يفتح المنيو بلغة جواله.</p></div>
+      <div class="fs"><h3>يختار ويكوّن</h3><p>الطبق، نوع الأرز، الإضافات والملاحظات، مع السعرات والبروتين.</p></div>
+      <div class="fs"><h3>يراجع الطلب</h3><p>الإجمالي، استلام أو توصيل، الاسم والجوال والعنوان.</p></div>
+      <div class="fs"><h3>يوصلكم على واتساب</h3><p>رسالة مرتبة بالعربي والإنجليزي جاهزة للتحضير.</p></div>
+    </div>
+    <div class="wa">
+      <div class="chat"><div class="bub"><b>CALOFIT — طلب جديد</b>
+
+• 2 × Chili Beef / شيلي بيف — مع أرز زعفران + Bulgur / برغل = 100 ر.س
+• 1 × Tiramisu / تراميسو = 13 ر.س
+
+<b>الإجمالي: 113 ر.س</b>
+934 سعرة | بروتين 104.3 | دهون 22.95 | كارب 38
+
+توصيل
+الاسم: عميل تجريبي<span class="tm">7:52 م</span></div></div>
+      <div>
+        <h3>هذا اللي يوصل للمطعم</h3>
+        <p class="lead" style="margin-bottom:12px">مثال لرسالة من النموذج (بيانات تجريبية).</p>
+        <ul>
+          <li>كل صنف باسمه العربي والإنجليزي، فيقرأه أي موظف في المطبخ</li>
+          <li>الأرز والإضافات والملاحظات واضحة لكل طبق</li>
+          <li>الإجمالي محسوب، ومجموع القيم الغذائية للعميل</li>
+          <li>طريقة الاستلام وبيانات العميل جاهزة للتواصل</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.next{padding:70px 0 40px}
+.ph2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:820px){.ph2{grid-template-columns:1fr}}
+.pc{border-radius:26px;padding:24px;background:var(--card);border:1.5px solid var(--ln)}
+.pc .tg{display:inline-block;border-radius:99px;padding:3px 12px;font-size:13px;font-weight:800;background:var(--pe);color:var(--or);margin-bottom:10px}
+.pc.now{background:var(--ink);color:var(--bg);border-color:var(--ink)}.pc.now .tg{background:var(--or);color:#fff}
+.pc h3{margin:0 0 10px;font-size:21px}
+.pc ul{margin:0;padding-inline-start:18px}.pc li{margin:4px 0;font-size:15.5px}
+.need{margin-top:26px;background:var(--pe);border-radius:24px;padding:22px 24px}
+.need h3{margin:0 0 10px;font-size:20px}
+.need ol{margin:0;padding-inline-start:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 30px}
+@media(max-width:700px){.need ol{grid-template-columns:1fr}}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:30px 20px 50px}
+footer .logo{color:var(--or);font-size:22px;margin-bottom:6px}
+</style>
+<section class="next wrap">
+  <h2>الخطوات القادمة المقترحة</h2>
+  <p class="lead">النموذج الحالي جاهز للتشغيل. هذي مراحل يمكن إضافتها حسب رغبة المطعم.</p>
+  <div class="ph2">
+    <div class="pc now"><span class="tg">جاهز الآن</span><h3>المنيو والطلب</h3><ul><li>منيو بثلاث لغات وصور وماكروز</li><li>كوّن وجبتك + سلة الطلب</li><li>الإرسال عبر واتساب</li><li>حاسبة الاشتراكات</li><li>نسخة PDF للطباعة مع QR</li></ul></div>
+    <div class="pc"><span class="tg">مرحلة 2</span><h3>لوحة تحكم</h3><ul><li>تعديل الأسعار والأطباق بدون مبرمج</li><li>إخفاء الأطباق غير المتوفرة</li><li>عروض وخصومات موسمية</li><li>دومين باسم المطعم</li></ul></div>
+    <div class="pc"><span class="tg">مرحلة 3</span><h3>الطلبات والدفع</h3><ul><li>استقبال الطلبات في نظام بدل واتساب</li><li>دفع إلكتروني (مدى، Apple Pay)</li><li>تجديد الاشتراكات وتنبيهات</li><li>تقارير الأطباق الأكثر طلباً</li></ul></div>
+  </div>
+  <div class="need">
+    <h3>المطلوب من المطعم للإطلاق</h3>
+    <ol>
+      <li>رقم واتساب استقبال الطلبات</li>
+      <li>اعتماد أسعار الاشتراكات (نسخة الخصم 10%)</li>
+      <li>أسعار باستا روز، باستا بيستو، بطاطس ودجز</li>
+      <li>مراجعة أسعار الإضافات (البطاطس المهروسة 2 ر.س، البطاطا الحلوة 3 ر.س)</li>
+      <li>صور الأطباق الأصلية بدقة عالية (اختياري)</li>
+      <li>الدومين أو الاستضافة المفضلة</li>
+    </ol>
+  </div>
+</section>
+<footer><div class="logo"><b>C</b>ALOFIT</div>نموذج أولي للمنيو الرقمي · Eat Clean… Live Well…</footer>
+
+<script>
+{
+const why=[
+["M3 12h4l3 8 4-16 3 8h4","طلبات أسرع وأدق","العميل يكتب طلبه بنفسه مع الأرز والإضافات والملاحظات، فتقل أخطاء الطلب والمكالمات.",1],
+["M4 5h16M4 12h16M4 19h10","تحديث بدون طباعة","تغيير سعر أو إضافة طبق يظهر للعملاء فوراً، والـ PDF يتحدّث معه.",0],
+["M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18","ثلاث لغات","عربي وإنجليزي وأردو، والصفحة تفتح تلقائياً بلغة جوال العميل.",0],
+["M4 20V10M10 20V4M16 20v-7M22 20H2","الماكروز لكل طبق","السعرات والبروتين والدهون والكارب — وهذا أهم شيء لعملاء الأكل الصحي.",0],
+["M3 7h18v13H3zM8 7V4h8v3","اشتراكات تبيع نفسها","العميل يقارن الباقات ويشوف التوفير بنفسه، ويرسل طلب الاشتراك مباشرة.",0],
+["M5 2h14v20H5zM10 18h4","بدون تطبيق","رابط واحد يشتغل على أي جوال أو كمبيوتر، وينشر في الانستقرام وقوقل ماب والواتساب.",0]];
+document.getElementById("why").innerHTML=why.map(([d,h,p,hl])=>`<div class="wc${hl?" hl":""}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg><h3>${h}</h3><p>${p}</p></div>`).join("");
+
+const fr=document.getElementById("app");
+const go=where=>{try{fr.contentWindow.location.hash=where==="plans"?"plans":"";}catch(e){}};
+document.getElementById("steps").addEventListener("click",e=>{const b=e.target.closest(".step");if(!b)return;
+  document.querySelectorAll(".step").forEach(s=>s.setAttribute("aria-pressed",s===b));go(b.dataset.go);
+  if(innerWidth<900)fr.scrollIntoView({behavior:"smooth",block:"center"});});
+document.getElementById("reset").addEventListener("click",()=>{
+  try{["cf_cart","cf_sub","cf_mode","cf_cust","cf_lang"].forEach(k=>fr.contentWindow.localStorage.removeItem(k));}catch(e){}
+  fr.src="app/index.html?"+Date.now();document.querySelectorAll(".step").forEach(s=>s.setAttribute("aria-pressed",false));});
+}
+</script>
+</body>
+</html>
